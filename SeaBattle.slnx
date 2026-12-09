@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="SeaBattle/SeaBattle.vcxproj" />
+  <Project Path="SeaBattle/SeaBattle.vcxproj" Id="3d30eab2-4d02-4d4c-a8b5-89a4d7c52796" />
 </Solution>
