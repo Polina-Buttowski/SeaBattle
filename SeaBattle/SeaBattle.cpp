@@ -1,9 +1,14 @@
 ﻿#include "Board.h"
-#include <iostream>
-#include <clocale> //Для русского языка
+#include "Game.h"
+#include <windows.h>
 
 int main()
 {
-    setlocale(LC_ALL, "Russian");
+    SetConsoleCP(CP_UTF8); // Для русского языка.
+    SetConsoleOutputCP(CP_UTF8);
 
+    Game game;
+    game.run();
+
+    return 0;
 }
