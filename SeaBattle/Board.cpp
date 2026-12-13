@@ -16,7 +16,7 @@ Board::Board()
 
 
 
-void Board::print()
+void Board::print(bool showShips)
 {
     std::cout << "      A B C D E F G H I J\n";
 
@@ -31,7 +31,14 @@ void Board::print()
 
         for (int col = 0; col < 10; col++)
         {
-            std::cout << cells[row][col] << " ";
+            char symbol = cells[row][col];
+
+            if (!showShips && symbol == 'S')
+            {
+                symbol = '~';
+            }
+
+            std::cout << symbol << " ";
         }
 
         std::cout << "\n";
@@ -148,6 +155,52 @@ bool Board::placeShip(int row, int col, int size, char direction)
         else
         {
             cells[row + i][col] = 'S';
+        }
+    }
+
+    return true;
+}
+
+
+
+
+char Board::shoot(int row, int col)
+{
+    if (!isInside(row, col))
+    {
+        return 'A';
+    }
+
+    if (cells[row][col] == 'X' || cells[row][col] == 'o')
+    {
+        return 'A';
+    }
+
+
+    if (cells[row][col] == 'S')
+    {
+        cells[row][col] = 'X';
+        return 'H';
+    }
+    cells[row][col] = 'o';
+    return 'M';
+}
+
+
+
+
+
+
+bool Board::allShipsDestroyed()
+{
+    for (int row = 0; row < 10; row++)
+    {
+        for (int col = 0; col < 10; col++)
+        {
+            if (cells[row][col] == 'S')
+            {
+                return false;
+            }
         }
     }
 
