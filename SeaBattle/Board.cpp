@@ -1,4 +1,5 @@
 #include "Board.h"
+#include <windows.h> 
 #include <iostream>
 
 Board::Board()
@@ -18,7 +19,7 @@ Board::Board()
 
 void Board::print(bool showShips)
 {
-    std::cout << "      A B C D E F G H I J\n";
+    std::cout << "    A B C D E F G H I J\n";
 
     for (int row = 0; row < 10; row++)
     {
@@ -27,18 +28,37 @@ void Board::print(bool showShips)
             std::cout << " ";
         }
 
-        std::cout << row + 1 << "    ";
+        std::cout << row + 1 << "  ";
 
         for (int col = 0; col < 10; col++)
         {
             char symbol = cells[row][col];
 
-            if (!showShips && symbol == 'S')
+            if (!showShips && symbol == 'S')//Скрываем корабли если нужно
             {
                 symbol = '~';
             }
 
+            if (symbol == 'S') {
+                SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), 11); //Окрашивание корабля в голубой цвет
+            }
+
+            else if (symbol == 'X') {
+                SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), 12); //Окрашивание попадания в красный цввет
+            }
+
+            else if (symbol == 'o')
+            {
+                SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), 14); //Окрашивание промаха в желтый цвет
+            }
+            else {
+                SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), 7); //Сброс окрашивания
+            }
+
+
             std::cout << symbol << " ";
+
+            SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), 7); //Сброс окрашивания
         }
 
         std::cout << "\n";
@@ -143,9 +163,6 @@ bool Board::placeShip(int row, int col, int size, char direction)
     }
 
 
-
-
-
     for (int i = 0; i < size; i++)//Размещение корабля
     {
         if (direction == 'H')
@@ -168,22 +185,22 @@ char Board::shoot(int row, int col)
 {
     if (!isInside(row, col))
     {
-        return 'A';
+        return 'A'; //Недопустимое значение
     }
 
     if (cells[row][col] == 'X' || cells[row][col] == 'o')
     {
-        return 'A';
+        return 'A';//Недопустимое значение
     }
 
 
     if (cells[row][col] == 'S')
     {
         cells[row][col] = 'X';
-        return 'H';
+        return 'H'; //Попадание
     }
     cells[row][col] = 'o';
-    return 'M';
+    return 'M'; //Промах
 }
 
 
@@ -197,7 +214,7 @@ bool Board::allShipsDestroyed()
     {
         for (int col = 0; col < 10; col++)
         {
-            if (cells[row][col] == 'S')
+            if (cells[row][col] == 'S') //Проверка остался ли хоть один корабль
             {
                 return false;
             }
