@@ -3,6 +3,7 @@
 #include <string>
 #include <cstdlib>
 #include <cctype>
+#include <windows.h>
 
 void Game::clearScreen() // Очистка консоли.
 {
@@ -293,7 +294,10 @@ int Game::playGame() // Основной игровой процесс.
 
         if (shotResult == 'H')
         {
+            SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), 10); // Цвет в консоли.
             std::cout << "\nПОПАДАНИЕ!\n";
+            SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), 7);
+
 
             if (boards[enemy].allShipsDestroyed()) // Проверяем, остались ли корабли противника.
             {
@@ -317,7 +321,9 @@ int Game::playGame() // Основной игровой процесс.
         }
         else
         {
+            SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), 14); // Цвет в консоли.
             std::cout << "\nМИМО!\n";
+            SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), 7);
 
             waitForEnter();
 
